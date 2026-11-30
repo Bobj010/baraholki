@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Барахолка — Каталог частных объявлений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&family=Rubik:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <circle cx="7" cy="7" r="1.5"/>
+          </svg>
+        </span>
+        <span>Барахолка</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html" aria-current="page">Каталог</a></li>
+          <li><a class="nav-link" href="profile.html#my-ads">Мои объявления</a></li>
+          <li><a class="btn btn-outline-primary btn-sm" href="profile.html">Войти / Регистрация</a></li>
+          <li>
+            <a class="btn btn-accent btn-sm" href="create-ad.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Подать объявление</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Частные объявления</h1>
+          <p class="page-subtitle">Покупка и продажа вещей напрямую по контактам продавца</p>
+        </div>
+      </div>
+
+      <section class="toolbar-card" aria-label="Поиск и фильтрация объявлений">
+        <search>
+          <form id="search-form" class="search-form" action="index.html" method="get">
+            <div class="search-field">
+              <label class="visually-hidden" for="search-input">Поиск по заголовку объявления</label>
+              <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                id="search-input"
+                name="q"
+                class="search-field__input"
+                type="search"
+                placeholder="Поиск по названию (например: ноутбук, стол)"
+                enterkeyhint="search"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+            <button class="btn btn-primary" type="submit">Найти</button>
+          </form>
+        </search>
+
+        <div class="filters-row">
+          <div class="category-pills" role="group" aria-label="Категории товаров">
+            <button class="pill-btn" type="button" data-category="all" aria-pressed="true">Все категории</button>
+            <button class="pill-btn" type="button" data-category="1" aria-pressed="false">Электроника</button>
+            <button class="pill-btn" type="button" data-category="2" aria-pressed="false">Одежда и обувь</button>
+            <button class="pill-btn" type="button" data-category="3" aria-pressed="false">Мебель и дом</button>
+            <button class="pill-btn" type="button" data-category="4" aria-pressed="false">Учеба и книги</button>
+            <button class="pill-btn" type="button" data-category="5" aria-pressed="false">Спорт и хобби</button>
+            <button class="pill-btn" type="button" data-category="6" aria-pressed="false">Авто и запчасти</button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="segmented" role="group" aria-label="Статус объявления">
+              <button class="segmented__btn" type="button" data-status-filter="all" aria-pressed="true">Все</button>
+              <button class="segmented__btn" type="button" data-status-filter="продается" aria-pressed="false">Продается</button>
+              <button class="segmented__btn" type="button" data-status-filter="продано" aria-pressed="false">Продано</button>
+            </div>
+
+            <div>
+              <label class="visually-hidden" for="sort-select">Сортировка объявлений</label>
+              <select id="sort-select" class="select-control">
+                <option value="newest">Сначала новые</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <span id="results-count" class="tabular">Найдено объявлений: 11</span>
+        <span>Данные синхронизированы со схемой БД (3 таблицы)</span>
+      </div>
+
+      <section id="ads-grid" class="ads-grid" aria-label="Список объявлений">
+        <article class="ad-card" data-id="1" data-category-id="1" data-status="продается" data-price="28500" data-title="Продам ноутбук Lenovo IdeaPad 3, 16 ГБ ОЗУ">
+          <div class="ad-card__head">
+            <span class="ad-category">Электроника</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам ноутбук Lenovo IdeaPad 3, 16 ГБ ОЗУ</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">28 500 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Алексей Смирнов
+              </span>
+              <a class="phone-chip tabular" href="tel:+79991112233">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 111-22-33
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="2" data-category-id="1" data-status="продается" data-price="14000" data-title="Продам наушники Sony WH-1000XM4 в отличном состоянии">
+          <div class="ad-card__head">
+            <span class="ad-category">Электроника</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам наушники Sony WH-1000XM4 в отличном состоянии</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">14 000 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Мария Иванова
+              </span>
+              <a class="phone-chip tabular" href="tel:+79992223344">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 222-33-44
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card is-sold" data-id="3" data-category-id="1" data-status="продано" data-price="8500" data-title="Продам монитор Samsung 24 дюйма Full HD">
+          <div class="ad-card__head">
+            <span class="ad-category">Электроника</span>
+            <span class="status-badge status-badge--sold">Продано</span>
+          </div>
+          <h2 class="ad-card__title">Продам монитор Samsung 24 дюйма Full HD</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">8 500 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Дмитрий Козлов
+              </span>
+              <span class="phone-chip tabular">+7 (999) 333-44-55</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="4" data-category-id="2" data-status="продается" data-price="4200" data-title="Продам зимнюю куртку мужскую, размер L">
+          <div class="ad-card__head">
+            <span class="ad-category">Одежда и обувь</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам зимнюю куртку мужскую, размер L</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">4 200 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Мария Иванова
+              </span>
+              <a class="phone-chip tabular" href="tel:+79992223344">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 222-33-44
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card is-sold" data-id="5" data-category-id="2" data-status="продано" data-price="5500" data-title="Продам кроссовки Nike Air Max, 41 размер">
+          <div class="ad-card__head">
+            <span class="ad-category">Одежда и обувь</span>
+            <span class="status-badge status-badge--sold">Продано</span>
+          </div>
+          <h2 class="ad-card__title">Продам кроссовки Nike Air Max, 41 размер</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">5 500 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Елена Соколова
+              </span>
+              <span class="phone-chip tabular">+7 (999) 444-55-66</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="6" data-category-id="3" data-status="продается" data-price="6000" data-title="Продам письменный стол из массива дерева">
+          <div class="ad-card__head">
+            <span class="ad-category">Мебель и дом</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам письменный стол из массива дерева</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">6 000 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Дмитрий Козлов
+              </span>
+              <a class="phone-chip tabular" href="tel:+79993334455">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 333-44-55
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="7" data-category-id="3" data-status="продается" data-price="1500" data-title="Продам настольную лампу IKEA с диммером">
+          <div class="ad-card__head">
+            <span class="ad-category">Мебель и дом</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам настольную лампу IKEA с диммером</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">1 500 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Никита Орлов
+              </span>
+              <a class="phone-chip tabular" href="tel:+79995556677">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 555-66-77
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="8" data-category-id="4" data-status="продается" data-price="900" data-title="Продам учебник по базам данных и SQL (новый)">
+          <div class="ad-card__head">
+            <span class="ad-category">Учеба и книги</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам учебник по базам данных и SQL (новый)</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">900 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Елена Соколова
+              </span>
+              <a class="phone-chip tabular" href="tel:+79994445566">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 444-55-66
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card is-sold" data-id="9" data-category-id="4" data-status="продано" data-price="3200" data-title="Продам графический планшет для учебы">
+          <div class="ad-card__head">
+            <span class="ad-category">Учеба и книги</span>
+            <span class="status-badge status-badge--sold">Продано</span>
+          </div>
+          <h2 class="ad-card__title">Продам графический планшет для учебы</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">3 200 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Алексей Смирнов
+              </span>
+              <span class="phone-chip tabular">+7 (999) 111-22-33</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="10" data-category-id="5" data-status="продается" data-price="17500" data-title="Продам горный велосипед Stels Navigator 27.5">
+          <div class="ad-card__head">
+            <span class="ad-category">Спорт и хобби</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам горный велосипед Stels Navigator 27.5</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">17 500 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Никита Орлов
+              </span>
+              <a class="phone-chip tabular" href="tel:+79995556677">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 555-66-77
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ad-card" data-id="11" data-category-id="6" data-status="продается" data-price="12000" data-title="Продам комплект летних шин R16 (4 шт.)">
+          <div class="ad-card__head">
+            <span class="ad-category">Авто и запчасти</span>
+            <span class="status-badge status-badge--active">Продается</span>
+          </div>
+          <h2 class="ad-card__title">Продам комплект летних шин R16 (4 шт.)</h2>
+          <div class="ad-card__foot">
+            <div class="ad-price tabular">12 000 ₽</div>
+            <div class="seller-row">
+              <span class="seller-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Алексей Смирнов
+              </span>
+              <a class="phone-chip tabular" href="tel:+79991112233">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +7 (999) 111-22-33
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div id="empty-state" class="empty-state" hidden>
+          По выбранным фильтрам объявления не найдены. Попробуйте сбросить категорию или поисковый запрос.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Барахолка · Учебный проект (HTML + CSS + БД на 3 таблицы)</span>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="index.html">Каталог</a>
+        <a href="create-ad.html">Подать объявление</a>
+        <a href="profile.html">Профиль и вход</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
