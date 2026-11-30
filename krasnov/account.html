@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — Лавка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l2-4h14l2 4"/>
+            <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/>
+            <path d="M9 21V13h6v8"/>
+          </svg>
+        </span>
+        <span class="site-logo__text">
+          <strong>Лавка</strong>
+          <small>доска объявлений</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html">Каталог</a></li>
+          <li><a class="nav-link" href="account.html#my-lots">Мои лоты</a></li>
+          <li><a class="nav-link" href="account.html" aria-current="page">Кабинет</a></li>
+          <li>
+            <a class="btn btn-accent btn-sm" href="new-ad.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Разместить</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container account-stack">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Каталог</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Личный кабинет</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1 class="page-title">Личный кабинет продавца</h1>
+        <p class="page-subtitle">Регистрация в таблице users и таблица управления публикациями из ads</p>
+      </div>
+
+      <section class="surface-card auth-section" aria-labelledby="auth-section-title">
+        <div class="auth-section__head">
+          <div>
+            <h2 id="auth-section-title" class="section-heading">Учётная запись</h2>
+            <p class="panel-note">Выберите вход или создание нового профиля</p>
+          </div>
+          <div class="auth-switch" role="tablist" aria-label="Режим авторизации">
+            <button
+              id="tab-btn-login"
+              class="auth-switch__btn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-login"
+              data-auth-tab="login"
+            >
+              Вход
+            </button>
+            <button
+              id="tab-btn-register"
+              class="auth-switch__btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-register"
+              data-auth-tab="register"
+            >
+              Регистрация
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-btn-login" data-auth-panel="login">
+          <form class="form-grid" action="account.html" method="post" data-validate data-demo-submit="login-success">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="field-label" for="login-email">
+                  Email <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="login-email-hint" class="field-hint">Почта, указанная при регистрации</span>
+                <input
+                  id="login-email"
+                  name="email"
+                  class="field-input"
+                  type="email"
+                  autocomplete="username"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                  placeholder="olga.kuznetsova@example.ru"
+                  enterkeyhint="next"
+                  aria-describedby="login-email-hint"
+                  data-error="login-email-err"
+                >
+                <div id="login-email-err" class="field-error">Ошибка: введите корректный email</div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="login-pass">
+                  Пароль <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="login-pass-hint" class="field-hint">Минимум 6 символов</span>
+                <div class="pass-box">
+                  <input
+                    id="login-pass"
+                    name="password"
+                    class="field-input"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    minlength="6"
+                    enterkeyhint="done"
+                    aria-describedby="login-pass-hint"
+                    data-error="login-pass-err"
+                  >
+                  <button
+                    class="pass-toggle"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Показать пароль"
+                    data-toggle-pass="login-pass"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <div id="login-pass-err" class="field-error">Ошибка: введите пароль длиной от 6 символов</div>
+              </div>
+            </div>
+
+            <div id="login-success" class="notice-banner" role="status" tabindex="-1" hidden>
+              Данные входа проверены. После подключения бэкенда откроется сессия пользователя.
+            </div>
+
+            <div class="form-footer form-footer--left">
+              <button class="btn btn-brand" type="submit">Войти в аккаунт</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="panel-register" role="tabpanel" aria-labelledby="tab-btn-register" data-auth-panel="register" hidden>
+          <form class="form-grid" action="account.html" method="post" data-validate data-demo-submit="register-success">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="field-label" for="reg-name">
+                  Имя <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="reg-name-hint" class="field-hint">Как к вам обращаться покупателям</span>
+                <input
+                  id="reg-name"
+                  name="name"
+                  class="field-input"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  placeholder="Ольга Кузнецова"
+                  enterkeyhint="next"
+                  aria-describedby="reg-name-hint"
+                  data-error="reg-name-err"
+                >
+                <div id="reg-name-err" class="field-error">Ошибка: укажите имя (не короче 2 символов)</div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="reg-contact">
+                  Телефон для связи <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="reg-contact-hint" class="field-hint">Формат: +7 (916) 234-56-78</span>
+                <input
+                  id="reg-contact"
+                  name="contact"
+                  class="field-input mono"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  minlength="5"
+                  placeholder="+7 (916) 234-56-78"
+                  enterkeyhint="next"
+                  aria-describedby="reg-contact-hint"
+                  data-error="reg-contact-err"
+                >
+                <div id="reg-contact-err" class="field-error">Ошибка: введите номер телефона</div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="field-label" for="reg-email">
+                  Email <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="reg-email-hint" class="field-hint">Пример: name@example.ru</span>
+                <input
+                  id="reg-email"
+                  name="email"
+                  class="field-input"
+                  type="email"
+                  autocomplete="username"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                  placeholder="olga.kuznetsova@example.ru"
+                  enterkeyhint="next"
+                  aria-describedby="reg-email-hint"
+                  data-error="reg-email-err"
+                >
+                <div id="reg-email-err" class="field-error">Ошибка: введите корректный адрес почты</div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="reg-pass">
+                  Пароль <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="reg-pass-hint" class="field-hint">От 6 символов</span>
+                <div class="pass-box">
+                  <input
+                    id="reg-pass"
+                    name="password"
+                    class="field-input"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                    minlength="6"
+                    enterkeyhint="done"
+                    aria-describedby="reg-pass-hint"
+                    data-error="reg-pass-err"
+                  >
+                  <button
+                    class="pass-toggle"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Показать пароль"
+                    data-toggle-pass="reg-pass"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <div id="reg-pass-err" class="field-error">Ошибка: пароль должен содержать от 6 символов</div>
+              </div>
+            </div>
+
+            <div id="register-success" class="notice-banner" role="status" tabindex="-1" hidden>
+              Анкета заполнена корректно. После подключения бэкенда профиль сохранится в таблицу users.
+            </div>
+
+            <div class="form-footer form-footer--left">
+              <button class="btn btn-brand" type="submit">Создать профиль</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="my-lots" class="surface-card" aria-labelledby="my-lots-caption">
+        <div class="table-head-bar">
+          <div>
+            <h2 id="my-lots-caption" class="section-heading">Мои объявления (Ольга Кузнецова)</h2>
+            <p id="my-lots-summary" class="panel-note mono">Всего: 3 · В продаже: 2 · Продано: 1</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="new-ad.html">Добавить лот</a>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="my-lots-caption" class="table-wrapper">
+          <table class="lots-table">
+            <caption class="visually-hidden">Список объявлений текущего пользователя</caption>
+            <thead>
+              <tr>
+                <th scope="col">Объявление</th>
+                <th scope="col">Категория</th>
+                <th scope="col">Цена</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="my-lots-body">
+              <tr data-status="продается">
+                <th scope="row">Продам электронную книгу PocketBook 628, чехол в комплекте</th>
+                <td>Техника и гаджеты</td>
+                <td class="mono">7 500 ₽</td>
+                <td><span class="badge badge--active">Продается</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-outline btn-sm" type="button" data-toggle-lot>Снять (продано)</button>
+                    <button class="btn btn-danger-text btn-sm" type="button" data-remove-lot>Удалить</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="продается">
+                <th scope="row">Продам набор керамической посуды (12 предметов)</th>
+                <td>Дом и интерьер</td>
+                <td class="mono">2 400 ₽</td>
+                <td><span class="badge badge--active">Продается</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-outline btn-sm" type="button" data-toggle-lot>Снять (продано)</button>
+                    <button class="btn btn-danger-text btn-sm" type="button" data-remove-lot>Удалить</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="продано">
+                <th scope="row">Продам роликовые коньки Rollerblade, 39 размер</th>
+                <td>Хобби и музыка</td>
+                <td class="mono">4 700 ₽</td>
+                <td><span class="badge badge--sold">Продано</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-outline btn-sm" type="button" data-toggle-lot>Вернуть в продажу</button>
+                    <button class="btn btn-danger-text btn-sm" type="button" data-remove-lot>Удалить</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Лавка · Учебный проект доски объявлений (3 таблицы БД)</span>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Каталог</a>
+        <a href="new-ad.html">Разместить лот</a>
+        <a href="account.html">Личный кабинет</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

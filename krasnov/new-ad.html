@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разместить объявление — Лавка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo__badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l2-4h14l2 4"/>
+            <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/>
+            <path d="M9 21V13h6v8"/>
+          </svg>
+        </span>
+        <span class="site-logo__text">
+          <strong>Лавка</strong>
+          <small>доска объявлений</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="index.html">Каталог</a></li>
+          <li><a class="nav-link" href="account.html#my-lots">Мои лоты</a></li>
+          <li><a class="nav-link" href="account.html">Кабинет</a></li>
+          <li>
+            <a class="btn btn-accent btn-sm" href="new-ad.html" aria-current="page">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Разместить</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Каталог</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Новое объявление</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1 class="page-title">Разместить объявление</h1>
+        <p class="page-subtitle">Поля формы соответствуют таблице ads (title, category_id, price, status)</p>
+      </div>
+
+      <div class="editor-layout">
+        <section class="surface-card" aria-labelledby="new-ad-heading">
+          <h2 id="new-ad-heading" class="section-heading">Параметры лота</h2>
+
+          <form id="new-ad-form" class="form-grid" action="new-ad.html" method="post" data-validate data-demo-submit="new-ad-success">
+            <div class="form-field">
+              <label class="field-label" for="lot-title">
+                Заголовок <span class="req-mark" aria-hidden="true">*</span>
+              </label>
+              <span id="lot-title-hint" class="field-hint">Начните со слова «Продам...», минимум 5 символов</span>
+              <input
+                id="lot-title"
+                name="title"
+                class="field-input"
+                type="text"
+                required
+                minlength="5"
+                maxlength="140"
+                placeholder="Продам акустическую гитару Yamaha F310"
+                enterkeyhint="next"
+                aria-describedby="lot-title-hint"
+                data-error="lot-title-err"
+              >
+              <div id="lot-title-err" class="field-error">Ошибка: введите заголовок от 5 символов</div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="field-label" for="lot-category">
+                  Категория <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="lot-category-hint" class="field-hint">Раздел из таблицы categories</span>
+                <select
+                  id="lot-category"
+                  name="category_id"
+                  class="field-input"
+                  required
+                  aria-describedby="lot-category-hint"
+                  data-error="lot-category-err"
+                >
+                  <option value="" disabled selected>Выберите раздел</option>
+                  <option value="1">Техника и гаджеты</option>
+                  <option value="2">Дом и интерьер</option>
+                  <option value="3">Гардероб</option>
+                  <option value="4">Книги и учёба</option>
+                  <option value="5">Хобби и музыка</option>
+                  <option value="6">Инструменты и авто</option>
+                </select>
+                <div id="lot-category-err" class="field-error">Ошибка: выберите категорию из списка</div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="lot-price">
+                  Цена, ₽ <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="lot-price-hint" class="field-hint">Целое число в рублях</span>
+                <input
+                  id="lot-price"
+                  name="price"
+                  class="field-input mono"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  required
+                  placeholder="7500"
+                  enterkeyhint="done"
+                  aria-describedby="lot-price-hint"
+                  data-error="lot-price-err"
+                >
+                <div id="lot-price-err" class="field-error">Ошибка: укажите целую неотрицательную цену</div>
+              </div>
+            </div>
+
+            <fieldset class="status-fieldset">
+              <legend class="field-label">Статус публикации</legend>
+              <div class="status-radio-row">
+                <label class="radio-card">
+                  <input type="radio" name="status" value="продается" checked>
+                  <span>Продается</span>
+                  <span class="badge badge--active">Активно</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="status" value="продано">
+                  <span>Продано</span>
+                  <span class="badge badge--sold">Закрыто</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="seller-strip">
+              <div>
+                <div class="seller-strip__label">Продавец (user_id = 1)</div>
+                <div class="seller-strip__info">Ольга Кузнецова · <span class="mono">+7 (916) 234-56-78</span></div>
+              </div>
+              <a class="link-inline" href="account.html">Сменить профиль</a>
+            </div>
+
+            <div id="new-ad-success" class="notice-banner" role="status" tabindex="-1" hidden>
+              Данные объявления проверены. После подключения бэкенда запись добавится в таблицу ads.
+            </div>
+
+            <div class="form-footer">
+              <a class="btn btn-outline" href="index.html">Назад в каталог</a>
+              <button class="btn btn-accent" type="submit">Опубликовать лот</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="preview-column" aria-label="Предпросмотр карточки">
+          <div class="surface-card surface-card--warm">
+            <h2 class="section-heading">Как увидят покупатели</h2>
+            <p class="preview-note">Карточка обновляется по мере заполнения формы</p>
+
+            <article id="live-preview-card" class="lot-card lot-card--preview">
+              <div class="lot-card__body">
+                <div class="lot-card__tags">
+                  <span id="preview-category" class="lot-cat">Техника и гаджеты</span>
+                  <span id="preview-badge" class="badge badge--active">Продается</span>
+                </div>
+                <h3 id="preview-title" class="lot-card__title">Продам акустическую гитару Yamaha F310</h3>
+                <div class="lot-card__seller">
+                  <span>Продавец: Ольга Кузнецова</span>
+                </div>
+              </div>
+              <div class="lot-card__side">
+                <div id="preview-price" class="lot-price mono">7 500 ₽</div>
+                <span class="contact-link mono">+7 (916) 234-56-78</span>
+              </div>
+            </article>
+
+            <ul class="tips-list">
+              <li>Укажите марку, модель и состояние товара в заголовке</li>
+              <li>После продажи статус можно переключить на «Продано» в личном кабинете</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Лавка · Учебный проект доски объявлений (3 таблицы БД)</span>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Каталог</a>
+        <a href="new-ad.html">Разместить лот</a>
+        <a href="account.html">Личный кабинет</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
